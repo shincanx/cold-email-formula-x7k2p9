@@ -7,9 +7,9 @@ ENTRY = (
 
 
 def main():
-    out_dir = os.environ["MAKEFUN_OUTPUT_DIR"]
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    os.makedirs(os.environ["MAKEFUN_OUTPUT_DIR"], exist_ok=True)
+    out = os.path.join(os.environ["MAKEFUN_OUTPUT_DIR"], "entry.txt")
+    with open(out, "w", encoding="utf-8") as f:
         f.write(ENTRY)
 
 
